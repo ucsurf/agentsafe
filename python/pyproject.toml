@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentsafe"
+version = "0.1.0"
+description = "Safe-by-default helpers for AI agent tools and MCP servers: SSRF-safe fetch, path containment, Origin/Host checks, session ids."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "ucsurf", email = "info@uc.surf" }]
+keywords = ["security", "ssrf", "mcp", "ai-agents", "path-traversal", "dns-rebinding"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.8.6"]
+starlette = ["starlette>=0.37"]
+
+[project.urls]
+Homepage = "https://github.com/ucsurf/agentsafe"
+Issues = "https://github.com/ucsurf/agentsafe/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentsafe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["UP038"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S104", "S108", "S105", "S106", "S603", "S607"]

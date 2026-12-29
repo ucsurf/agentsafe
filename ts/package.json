@@ -1,0 +1,46 @@
+{
+  "name": "agentsafe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Safe-by-default helpers for AI agent tools and MCP servers: SSRF-safe fetch, path containment, Origin/Host checks, session ids.",
+  "license": "MIT",
+  "author": "ucsurf <info@uc.surf>",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ucsurf/agentsafe.git",
+    "directory": "ts"
+  },
+  "keywords": [
+    "security",
+    "ssrf",
+    "mcp",
+    "ai-agents",
+    "path-traversal",
+    "dns-rebinding"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

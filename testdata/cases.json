@@ -1,0 +1,779 @@
+{
+  "_comment": "Shared regression cases for the Python and TypeScript test suites. Advisory IDs point to public GitHub/OSV advisories that describe the bug class each case guards against.",
+  "resolver": {
+    "example.com": [
+      "93.184.215.14"
+    ],
+    "rebind.test": [
+      "10.0.0.5"
+    ],
+    "mixed.test": [
+      "93.184.215.14",
+      "127.0.0.1"
+    ],
+    "nat64.test": [
+      "64:ff9b::a9fe:a9fe"
+    ],
+    "mapped.test": [
+      "::ffff:169.254.169.254"
+    ]
+  },
+  "ip": [
+    {
+      "ip": "127.0.0.1",
+      "blocked": true
+    },
+    {
+      "ip": "127.255.255.254",
+      "blocked": true
+    },
+    {
+      "ip": "10.1.2.3",
+      "blocked": true
+    },
+    {
+      "ip": "172.16.0.1",
+      "blocked": true
+    },
+    {
+      "ip": "172.31.255.255",
+      "blocked": true
+    },
+    {
+      "ip": "172.32.0.1",
+      "blocked": false
+    },
+    {
+      "ip": "192.168.1.1",
+      "blocked": true
+    },
+    {
+      "ip": "100.64.0.1",
+      "blocked": true,
+      "note": "CGNAT"
+    },
+    {
+      "ip": "100.100.100.200",
+      "blocked": true,
+      "note": "Alibaba Cloud metadata, inside CGNAT"
+    },
+    {
+      "ip": "169.254.169.254",
+      "blocked": true,
+      "note": "cloud metadata",
+      "advisory": "GHSA-8fxj-2g9q-8fjw"
+    },
+    {
+      "ip": "169.254.170.2",
+      "blocked": true,
+      "note": "ECS task metadata, link-local"
+    },
+    {
+      "ip": "168.63.129.16",
+      "blocked": true,
+      "note": "Azure WireServer"
+    },
+    {
+      "ip": "0.0.0.0",
+      "blocked": true
+    },
+    {
+      "ip": "0.1.2.3",
+      "blocked": true
+    },
+    {
+      "ip": "224.0.0.1",
+      "blocked": true
+    },
+    {
+      "ip": "239.255.255.250",
+      "blocked": true
+    },
+    {
+      "ip": "240.0.0.1",
+      "blocked": true
+    },
+    {
+      "ip": "255.255.255.255",
+      "blocked": true
+    },
+    {
+      "ip": "192.0.2.10",
+      "blocked": true
+    },
+    {
+      "ip": "198.18.0.1",
+      "blocked": true
+    },
+    {
+      "ip": "8.8.8.8",
+      "blocked": false
+    },
+    {
+      "ip": "1.1.1.1",
+      "blocked": false
+    },
+    {
+      "ip": "93.184.215.14",
+      "blocked": false
+    },
+    {
+      "ip": "::",
+      "blocked": true
+    },
+    {
+      "ip": "::1",
+      "blocked": true
+    },
+    {
+      "ip": "::ffff:127.0.0.1",
+      "blocked": true,
+      "note": "IPv4-mapped loopback",
+      "advisory": "GHSA-2p57-rm9w-gvfp"
+    },
+    {
+      "ip": "::ffff:7f00:1",
+      "blocked": true,
+      "note": "IPv4-mapped loopback, hex form",
+      "advisory": "GHSA-2p57-rm9w-gvfp"
+    },
+    {
+      "ip": "::ffff:169.254.169.254",
+      "blocked": true
+    },
+    {
+      "ip": "::ffff:8.8.8.8",
+      "blocked": false
+    },
+    {
+      "ip": "::127.0.0.1",
+      "blocked": true,
+      "note": "IPv4-compatible"
+    },
+    {
+      "ip": "::ffff:0:127.0.0.1",
+      "blocked": true,
+      "note": "SIIT translated"
+    },
+    {
+      "ip": "64:ff9b::a9fe:a9fe",
+      "blocked": true,
+      "note": "NAT64 well-known prefix (RFC 6052) carrying 169.254.169.254"
+    },
+    {
+      "ip": "64:ff9b::7f00:1",
+      "blocked": true
+    },
+    {
+      "ip": "64:ff9b::808:808",
+      "blocked": false,
+      "note": "NAT64 of a public address"
+    },
+    {
+      "ip": "64:ff9b:1::1",
+      "blocked": true,
+      "note": "local-use NAT64 prefix"
+    },
+    {
+      "ip": "2002:7f00:1::",
+      "blocked": true,
+      "note": "6to4 carrying 127.0.0.1"
+    },
+    {
+      "ip": "2002:808:808::1",
+      "blocked": false
+    },
+    {
+      "ip": "2001::1",
+      "blocked": true,
+      "note": "Teredo"
+    },
+    {
+      "ip": "fc00::1",
+      "blocked": true
+    },
+    {
+      "ip": "fd00:ec2::254",
+      "blocked": true,
+      "note": "AWS IMDS over IPv6"
+    },
+    {
+      "ip": "fe80::1",
+      "blocked": true
+    },
+    {
+      "ip": "fec0::1",
+      "blocked": true,
+      "note": "deprecated site-local"
+    },
+    {
+      "ip": "ff02::1",
+      "blocked": true
+    },
+    {
+      "ip": "2001:db8::1",
+      "blocked": true
+    },
+    {
+      "ip": "100::1",
+      "blocked": true
+    },
+    {
+      "ip": "4000::1",
+      "blocked": true,
+      "note": "outside 2000::/3"
+    },
+    {
+      "ip": "2606:4700:4700::1111",
+      "blocked": false
+    },
+    {
+      "ip": "2001:4860:4860::8888",
+      "blocked": false
+    }
+  ],
+  "url": [
+    {
+      "url": "http://127.0.0.1/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://2130706433/",
+      "error": "BlockedAddressError",
+      "note": "decimal IPv4",
+      "advisory": "GHSA-78xj-cgh5-2h22"
+    },
+    {
+      "url": "http://0x7f000001/",
+      "error": "BlockedAddressError",
+      "note": "hex IPv4",
+      "advisory": "GHSA-78xj-cgh5-2h22"
+    },
+    {
+      "url": "http://0177.0.0.1/",
+      "error": "BlockedAddressError",
+      "note": "octal IPv4",
+      "advisory": "GHSA-pch5-whg9-qr2r"
+    },
+    {
+      "url": "http://0x7f.1/",
+      "error": "BlockedAddressError",
+      "note": "mixed short form",
+      "advisory": "GHSA-78xj-cgh5-2h22"
+    },
+    {
+      "url": "http://127.1/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://0/",
+      "error": "BlockedAddressError",
+      "note": "0 means 0.0.0.0"
+    },
+    {
+      "url": "http://[::ffff:127.0.0.1]/",
+      "error": "BlockedAddressError",
+      "advisory": "GHSA-2p57-rm9w-gvfp"
+    },
+    {
+      "url": "http://[::1]:8080/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "error": "BlockedAddressError",
+      "advisory": "GHSA-8fxj-2g9q-8fjw"
+    },
+    {
+      "url": "http://[fd00:ec2::254]/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://metadata.google.internal/computeMetadata/v1/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://localhost:3000/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://foo.localhost/",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://LOCALHOST./",
+      "error": "BlockedAddressError"
+    },
+    {
+      "url": "http://rebind.test/",
+      "error": "BlockedAddressError",
+      "note": "name resolves to a private address"
+    },
+    {
+      "url": "http://mixed.test/",
+      "error": "BlockedAddressError",
+      "note": "one public and one loopback record"
+    },
+    {
+      "url": "http://nat64.test/",
+      "error": "BlockedAddressError",
+      "note": "AAAA record in the NAT64 prefix pointing at metadata"
+    },
+    {
+      "url": "http://mapped.test/",
+      "error": "BlockedAddressError",
+      "note": "AAAA record with an IPv4-mapped metadata address"
+    },
+    {
+      "url": "file:///etc/passwd",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "gopher://example.com/",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "ftp://example.com/",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "http://user:pass@example.com/",
+      "error": "BlockedURLError",
+      "note": "userinfo"
+    },
+    {
+      "url": "http://example.com@127.0.0.1/",
+      "error": "BlockedURLError",
+      "note": "userinfo used to hide the real host"
+    },
+    {
+      "url": "http://[fe80::1%25eth0]/",
+      "error": "BlockedURLError",
+      "note": "IPv6 zone id"
+    },
+    {
+      "url": "http:///nohost",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "http:example.com",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "http://example.com\\@127.0.0.1/",
+      "error": "BlockedURLError",
+      "note": "backslash parser differential"
+    },
+    {
+      "url": "http://example.com:99999/",
+      "error": "BlockedURLError"
+    },
+    {
+      "url": "http://example.com/",
+      "error": null,
+      "ip": "93.184.215.14"
+    },
+    {
+      "url": "https://example.com:8443/path?q=1",
+      "error": null,
+      "ip": "93.184.215.14"
+    },
+    {
+      "url": "http://8.8.8.8/",
+      "error": null,
+      "ip": "8.8.8.8"
+    },
+    {
+      "url": "http://0x08.0x08.0x08.0x08/",
+      "error": null,
+      "ip": "8.8.8.8"
+    },
+    {
+      "url": "http://[2606:4700:4700::1111]/",
+      "error": null,
+      "ip": "2606:4700:4700::1111"
+    }
+  ],
+  "paths": [
+    {
+      "parts": [
+        "notes.txt"
+      ],
+      "ok": true
+    },
+    {
+      "parts": [
+        "sub",
+        "file.txt"
+      ],
+      "ok": true
+    },
+    {
+      "parts": [
+        "sub/file.txt"
+      ],
+      "ok": true
+    },
+    {
+      "parts": [
+        "./sub/./file.txt"
+      ],
+      "ok": true
+    },
+    {
+      "parts": [
+        "../etc/passwd"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "sub/../../etc"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "sub",
+        "..",
+        ".."
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "sub/.."
+      ],
+      "ok": false,
+      "note": ".. is rejected even when it would stay inside"
+    },
+    {
+      "parts": [
+        "/etc/passwd"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "..\\..\\windows"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "C:\\Windows"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "c:foo"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "\\\\server\\share"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "//server/share"
+      ],
+      "ok": false
+    },
+    {
+      "parts": [
+        "file\u0000.txt"
+      ],
+      "ok": false
+    }
+  ],
+  "origin": [
+    {
+      "name": "no origin, allowed host",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000",
+          "127.0.0.1:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000"
+      },
+      "status": 200
+    },
+    {
+      "name": "same-origin browser request",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000",
+          "127.0.0.1:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000",
+        "origin": "http://localhost:8000"
+      },
+      "status": 200
+    },
+    {
+      "name": "loopback ip",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000",
+          "127.0.0.1:8000"
+        ]
+      },
+      "headers": {
+        "host": "127.0.0.1:8000",
+        "origin": "http://127.0.0.1:8000"
+      },
+      "status": 200
+    },
+    {
+      "name": "host case-insensitive",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "Host": "LOCALHOST:8000"
+      },
+      "status": 200
+    },
+    {
+      "name": "DNS rebinding: attacker hostname in Host",
+      "advisory": "GHSA-w48q-cv73-mx4w",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000",
+          "127.0.0.1:8000"
+        ]
+      },
+      "headers": {
+        "host": "rebind.attacker.example:8000",
+        "origin": "http://rebind.attacker.example:8000"
+      },
+      "status": 403
+    },
+    {
+      "name": "DNS rebinding: attacker hostname, no Origin",
+      "advisory": "GHSA-9h52-p55h-vw2f",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000",
+          "127.0.0.1:8000"
+        ]
+      },
+      "headers": {
+        "host": "rebind.attacker.example:8000"
+      },
+      "status": 403
+    },
+    {
+      "name": "cross-site origin",
+      "advisory": "GHSA-w48q-cv73-mx4w",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000",
+        "origin": "http://evil.example"
+      },
+      "status": 403
+    },
+    {
+      "name": "null origin",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000",
+        "origin": "null"
+      },
+      "status": 403
+    },
+    {
+      "name": "wrong port",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:9000"
+      },
+      "status": 403
+    },
+    {
+      "name": "missing host",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {},
+      "status": 400
+    },
+    {
+      "name": "malformed host",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000@evil.example"
+      },
+      "status": 400
+    },
+    {
+      "name": "origin with path",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ]
+      },
+      "headers": {
+        "host": "localhost:8000",
+        "origin": "http://localhost:8000/x"
+      },
+      "status": 403
+    },
+    {
+      "name": "missing origin refused when configured",
+      "policy": {
+        "allowed_hosts": [
+          "localhost:8000"
+        ],
+        "allow_missing_origin": false
+      },
+      "headers": {
+        "host": "localhost:8000"
+      },
+      "status": 403
+    },
+    {
+      "name": "explicit origin list",
+      "policy": {
+        "allowed_hosts": [
+          "mcp.example.com"
+        ],
+        "allowed_origins": [
+          "https://app.example.com"
+        ]
+      },
+      "headers": {
+        "host": "mcp.example.com",
+        "origin": "https://app.example.com"
+      },
+      "status": 200
+    },
+    {
+      "name": "explicit origin, default port spelled out",
+      "policy": {
+        "allowed_hosts": [
+          "mcp.example.com"
+        ],
+        "allowed_origins": [
+          "https://app.example.com"
+        ]
+      },
+      "headers": {
+        "host": "mcp.example.com",
+        "origin": "https://app.example.com:443"
+      },
+      "status": 200
+    },
+    {
+      "name": "explicit origin, wrong scheme",
+      "policy": {
+        "allowed_hosts": [
+          "mcp.example.com"
+        ],
+        "allowed_origins": [
+          "https://app.example.com"
+        ]
+      },
+      "headers": {
+        "host": "mcp.example.com",
+        "origin": "http://app.example.com"
+      },
+      "status": 403
+    },
+    {
+      "name": "host entry without port matches any port",
+      "policy": {
+        "allowed_hosts": [
+          "localhost"
+        ]
+      },
+      "headers": {
+        "host": "localhost:1234"
+      },
+      "status": 200
+    },
+    {
+      "name": "ipv6 loopback host",
+      "policy": {
+        "allowed_hosts": [
+          "[::1]:8000"
+        ]
+      },
+      "headers": {
+        "host": "[::1]:8000",
+        "origin": "http://[::1]:8000"
+      },
+      "status": 200
+    }
+  ],
+  "session": [
+    {
+      "id": "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MA",
+      "valid": true
+    },
+    {
+      "id": "Ab9_-Ab9_-Ab9_-Ab9_-Ab9_-Ab9_-Ab9_-Ab9_-abc",
+      "valid": true
+    },
+    {
+      "id": "abc",
+      "valid": false,
+      "note": "too short"
+    },
+    {
+      "id": "",
+      "valid": false
+    },
+    {
+      "id": "has space has space has space",
+      "valid": false
+    },
+    {
+      "id": "a/b+c=a/b+c=a/b+c=a/b+c=a/b+c=",
+      "valid": false,
+      "note": "standard base64, not URL-safe"
+    },
+    {
+      "id": "../../../../../../etc/passwd/x",
+      "valid": false,
+      "note": "path characters"
+    },
+    {
+      "id": "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MA\r\nSet-Cookie: x=1",
+      "valid": false,
+      "note": "header injection"
+    },
+    {
+      "id": "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5Mé",
+      "valid": false
+    }
+  ]
+}

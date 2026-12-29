@@ -1,0 +1,8 @@
+# gitleaks configuration for agentsafe.
+# Uses the default rule set. There is intentionally no allowlist: test data
+# uses made-up values only (example.com, .test names, documentation addresses,
+# obviously fake bearer strings).
+title = "agentsafe gitleaks config"
+
+[extend]
+useDefault = true
