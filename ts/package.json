@@ -1,5 +1,5 @@
 {
-  "name": "agentsafe",
+  "name": "@ucsurf/agentsafe",
   "version": "0.1.0",
   "private": true,
   "description": "Safe-by-default helpers for AI agent tools and MCP servers: SSRF-safe fetch, path containment, Origin/Host checks, session ids.",

@@ -39,7 +39,7 @@ the easy path is also the correct one.
 
 ## Install
 
-Not published to PyPI or npm yet. Install from a checkout:
+Not published to PyPI or npm yet. Once released, the Python package will be `agentsafe` on PyPI and the TypeScript package `@ucsurf/agentsafe` on npm. For now, install from a checkout:
 
 ```sh
 git clone https://github.com/ucsurf/agentsafe
@@ -77,7 +77,7 @@ app.add_middleware(OriginHostMiddleware, policy=localhost_policy(8000))
 import {
   BlockedAddressError, localhostPolicy, originHostMiddleware,
   safeFetch, safeJoin, safeOpen,
-} from "agentsafe";
+} from "@ucsurf/agentsafe";
 
 const res = await safeFetch(url, { timeoutMs: 10_000, maxBytes: 2_000_000 });
 const text = res.text();
