@@ -39,7 +39,14 @@ the easy path is also the correct one.
 
 ## Install
 
-Not published to PyPI or npm yet. Once released, the Python package will be `agentsafe` on PyPI and the TypeScript package `@ucsurf/agentsafe` on npm. For now, install from a checkout:
+Once 0.1.0 is published to PyPI and npm, install with:
+
+```sh
+pip install agentsafe                # Python 3.10+
+npm install @ucsurf/agentsafe        # Node 20+
+```
+
+To install from a checkout:
 
 ```sh
 git clone https://github.com/ucsurf/agentsafe

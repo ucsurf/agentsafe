@@ -29,7 +29,9 @@ starlette = ["starlette>=0.37"]
 
 [project.urls]
 Homepage = "https://github.com/ucsurf/agentsafe"
+Repository = "https://github.com/ucsurf/agentsafe"
 Issues = "https://github.com/ucsurf/agentsafe/issues"
+Changelog = "https://github.com/ucsurf/agentsafe/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentsafe"]
