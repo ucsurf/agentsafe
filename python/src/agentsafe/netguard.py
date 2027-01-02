@@ -51,6 +51,7 @@ _V6_BLOCKED: tuple[tuple[ipaddress.IPv6Network, str], ...] = (
     (_V6("2001:2::/48"), "benchmarking"),
     (_V6("2001:10::/28"), "reserved"),
     (_V6("2001:20::/28"), "reserved"),
+    (_V6("2001::/23"), "IETF protocol assignments"),
     (_V6("2001:db8::/32"), "documentation"),
     (_V6("3fff::/20"), "documentation"),
     (_V6("fc00::/7"), "unique local"),

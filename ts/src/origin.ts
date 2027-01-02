@@ -35,6 +35,7 @@ type HostPort = { host: string; port: number | null; anyPort: boolean };
 type Origin = { scheme: string; host: string; port: number };
 
 function parseHostPort(value: string): HostPort | null {
+  if (!/^[\x00-\x7f]*$/.test(value)) return null;
   const text = value.trim().toLowerCase();
   if (!text) return null;
   let host: string;
@@ -67,6 +68,7 @@ function parseHostPort(value: string): HostPort | null {
 }
 
 function parseOrigin(value: string): Origin | null {
+  if (!/^[\x00-\x7f]*$/.test(value)) return null;
   const text = value.trim().toLowerCase();
   const m = /^(https?):\/\/([^/?#@]+)$/.exec(text);
   if (!m) return null;
