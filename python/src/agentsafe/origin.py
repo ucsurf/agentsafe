@@ -30,6 +30,8 @@ class OriginHostResult:
 
 def _parse_hostport(value: str) -> tuple[str, int | None, bool] | None:
     """Parse host[:port] or host:* into (host, port, any_port)."""
+    if not value.isascii():
+        return None
     text = value.strip().lower()
     if not text:
         return None
@@ -65,8 +67,10 @@ def _parse_hostport(value: str) -> tuple[str, int | None, bool] | None:
 
 
 def _parse_origin(value: str) -> tuple[str, str, int] | None:
+    if not value.isascii():
+        return None
     text = value.strip().lower()
-    if text == "null" or not text.isascii():
+    if text == "null":
         return None
     try:
         parts = urlsplit(text)

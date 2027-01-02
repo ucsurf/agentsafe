@@ -75,6 +75,7 @@ const V6_BLOCKED: readonly Range6[] = [
   [v6("2001:2::"), 48, "benchmarking"],
   [v6("2001:10::"), 28, "reserved"],
   [v6("2001:20::"), 28, "reserved"],
+  [v6("2001::"), 23, "IETF protocol assignments"],
   [v6("2001:db8::"), 32, "documentation"],
   [v6("3fff::"), 20, "documentation"],
   [v6("fc00::"), 7, "unique local"],
